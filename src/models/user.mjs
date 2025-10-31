@@ -1,24 +1,10 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
-const Schema = new mongoose.Schema({
+const UserSchema = new mongoose.Schema({
   firstname: String,
   lastname: String,
+  email: { type: String, unique: true }, 
   avatar: String,
-  age: Number,
-  city: String
-}, {
-  collection: 'users',
-  minimize: false,
-  versionKey: false
-}).set('toJSON', {
-  transform: (doc, ret) => {
-    const retUpdated = ret;
-    retUpdated.id = ret._id;
+}, { collection: "users", versionKey: false });
 
-    delete retUpdated._id;
-
-    return retUpdated;
-  }
-});
-
-export default Schema;
+export default mongoose.model("user", UserSchema);
